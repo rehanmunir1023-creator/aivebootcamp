@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rehanmunir1023-creator.github.io/aivebootcamp/sitemap.xml

@@ -1,0 +1,57 @@
+/* AI Video Editing Bootcamp — shared motion + type layer */
+:root{--ink:#14120F;--lime:#C8FF3C;--violet:#6D4AFF;--pink:#FF4FA3;--orange:#FF7A1A;--sky:#29B6F6;--sun:#FFD84D}
+body{margin:0;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+@keyframes aiveb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes aiveb-marquee-rev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes aiveb-float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(var(--r,0deg))}}
+@keyframes aiveb-blob{0%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,20px) scale(0.95)}100%{transform:translate(0,0) scale(1)}}
+@keyframes aiveb-spin{to{transform:rotate(360deg)}}
+@keyframes aiveb-pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,255,60,0.7)}50%{box-shadow:0 0 0 14px rgba(200,255,60,0)}}
+@keyframes aiveb-type{from{width:0}to{width:100%}}
+@keyframes aiveb-blink{50%{opacity:0}}
+@keyframes aiveb-shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes aiveb-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.aiveb-marquee{display:flex;width:max-content;animation:aiveb-marquee 38s linear infinite}
+.aiveb-marquee-rev{display:flex;width:max-content;animation:aiveb-marquee-rev 44s linear infinite}
+.aiveb-marquee:hover,.aiveb-marquee-rev:hover{animation-play-state:paused}
+.aiveb-float{animation:aiveb-float 5s ease-in-out infinite}
+.aiveb-float-slow{animation:aiveb-float 7s ease-in-out infinite}
+.aiveb-blob{animation:aiveb-blob 18s ease-in-out infinite}
+.aiveb-blob-2{animation:aiveb-blob 24s ease-in-out infinite reverse}
+.aiveb-spin{animation:aiveb-spin 22s linear infinite}
+.aiveb-pulse{animation:aiveb-pulse 2.2s ease-out infinite}
+.aiveb-rise{animation:aiveb-rise .8s cubic-bezier(.2,.7,.2,1) both}
+.aiveb-lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.aiveb-lift:hover{transform:translateY(-6px) rotate(-0.4deg);box-shadow:0 22px 50px rgba(20,18,15,0.16)}
+.aiveb-btn{transition:transform .2s,box-shadow .2s}
+.aiveb-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 24px rgba(20,18,15,0.22)}
+.aiveb-shine{background:linear-gradient(110deg,#14120F 40%,#6D4AFF 50%,#14120F 60%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aiveb-shine 5s linear infinite}
+.aiveb-caret{display:inline-block;width:2px;height:1em;background:currentColor;margin-left:2px;vertical-align:-2px;animation:aiveb-blink 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.aiveb-marquee,.aiveb-marquee-rev,.aiveb-float,.aiveb-float-slow,.aiveb-blob,.aiveb-blob-2,.aiveb-spin,.aiveb-pulse,.aiveb-rise,.aiveb-shine{animation:none}}
+
+/* ---- v2: typography + kinetic layer ---- */
+h1,h2,h3{text-wrap:balance;font-kerning:normal;font-feature-settings:"ss01","kern"}
+p{text-wrap:pretty}
+h1{animation:aiveb-rise .9s cubic-bezier(.2,.7,.2,1) both}
+h2{animation:aiveb-rise .9s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes aiveb-word{from{opacity:0;transform:translateY(60%) rotate(4deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.aiveb-word{display:inline-block;animation:aiveb-word .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes aiveb-rotator{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-1.1em)}40%,56%{transform:translateY(-2.2em)}60%,76%{transform:translateY(-3.3em)}80%,96%{transform:translateY(-4.4em)}100%{transform:translateY(-5.5em)}}
+.aiveb-rot-box{display:inline-block;height:1.1em;overflow:hidden;vertical-align:bottom}
+.aiveb-rot-track{display:flex;flex-direction:column;animation:aiveb-rotator 11s cubic-bezier(.7,0,.2,1) infinite}
+.aiveb-rot-track>span{display:block;height:1.1em;line-height:1.1em}
+@keyframes aiveb-grad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.aiveb-grad-text{background:linear-gradient(90deg,#6D4AFF,#FF4FA3,#FF7A1A,#6D4AFF);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:aiveb-grad 6s linear infinite}
+.aiveb-outline{color:transparent;-webkit-text-stroke:2px #14120F}
+.aiveb-outline-light{color:transparent;-webkit-text-stroke:2px #C8FF3C}
+@keyframes aiveb-mark{from{background-size:0% 100%}to{background-size:100% 100%}}
+.aiveb-mark{background-repeat:no-repeat;background-position:0 0;animation:aiveb-mark 1.1s .6s cubic-bezier(.6,0,.2,1) both}
+@keyframes aiveb-wiggle{0%,100%{transform:rotate(var(--r,0deg))}25%{transform:rotate(calc(var(--r,0deg) - 4deg))}75%{transform:rotate(calc(var(--r,0deg) + 4deg))}}
+.aiveb-wiggle:hover{animation:aiveb-wiggle .5s ease-in-out 2}
+@keyframes aiveb-pop{0%{transform:scale(.6) rotate(-8deg);opacity:0}70%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(var(--r,0deg))}}
+.aiveb-pop{animation:aiveb-pop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes aiveb-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.aiveb-bounce{animation:aiveb-bounce 1.6s ease-in-out infinite}
+.aiveb-marquee-slow{display:flex;width:max-content;animation:aiveb-marquee 60s linear infinite}
+.aiveb-kicker{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){h1,h2,.aiveb-word,.aiveb-rot-track,.aiveb-grad-text,.aiveb-mark,.aiveb-pop,.aiveb-bounce,.aiveb-marquee-slow{animation:none}}

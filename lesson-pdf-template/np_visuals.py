@@ -64,3 +64,11 @@ def hcirc(text):
 def hnote(text,cls=''):
     """Inline handwritten margin note."""
     return f'<div class="hand hinl {cls}">{E(text)}</div>'
+
+def hitag(text,rot=-1.6):
+    """Pale-yellow highlighter tag in handwriting, the first guide's signature mark."""
+    return f'<div class="hitag" style="transform:rotate({rot}deg)">{E(text)}</div>'
+
+def h3(a,b):
+    """Sub-heading with the key word in orange Instrument Serif italic."""
+    return f'<div class="h3">{E(a)} <span class="ser" style="color:{OR}">{E(b)}</span></div>'

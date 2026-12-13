@@ -2,7 +2,7 @@
 import asyncio, os
 from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, page, H, foot, closing, render, GRADS)
 from breakdown import EXTRA as BD_EXTRA, wrap, NOTES
-from np_visuals import thumb, dm, GR, P3, plate, numtile, harrow, hul, hcirc
+from np_visuals import thumb, dm, GR, P3, plate, numtile, harrow, hul, hcirc, hitag, h3
 from np_css import NP
 
 SKOOL="https://www.skool.com/ai-video-editing-bootcamp-1248/about"
@@ -90,8 +90,8 @@ def build_pack(d):
                 for k,(i,t,s,p) in enumerate(d['index']))
     P.append(page(2,TOTAL,H('Start','here','read this bit, honestly')
       +sub(d['intro'])
-      +f'<div class="usew">{use}</div>'
-      +'<div class="pagefill" style="top:402px">'
+      +hitag("do them in this order")+f'<div class="usew">{use}</div>'
+      +'<div class="pagefill" style="top:446px">'
       +f'<div class="h3" style="margin:0 52px 10px">What is <span class="ser" style="color:{OR}">inside</span> {hul(96)}</div>'
       +f'<div class="idxw">{idx}</div>'
       +'<div style="height:12px"></div>'+ctab(d["cta2"][0],d["cta2"][1],d["cta2"][2])+'</div>',cr))
@@ -101,7 +101,7 @@ def build_pack(d):
                 f'<div class="wq"><b>say it like this</b>\u201c{E(q)}\u201d</div>'
                 f'<div class="sl">{ic("banknote",15,"#12A150")}{E(sl)}</div></div>' for k,(i,t,p,sl,q) in enumerate(d['why'][:4]))
     P.append(page(3,TOTAL,H('Why clinics','buy video','what they really want')
-      +wrap(f'<div class="whyw">{why}</div>'+ctab(d["cta3"][0],d["cta3"][1],d["cta3"][2]),False),cr))
+      +wrap(hitag("learn one of these by heart")+f'<div class="whyw">{why}</div>'+ctab(d["cta3"][0],d["cta3"][1],d["cta3"][2]),False),cr))
 
     # ---------------- 4 + 5 the 8 videos ----------------
     def clipcards(items,off):
@@ -112,17 +112,17 @@ def build_pack(d):
             +'<div class="meta">'+''.join(f'<i>{E(m)}</i>' for m in mt)+'</div></div></div>'
             for k,(t2,p,mt,ic_,cap,nd,sl) in enumerate(items))
     P.append(page(4,TOTAL,H('The 8 videos','to make','start with number 1')
-      +wrap(sub(d["clips_sub"])+f'<div class="clipw2">{clipcards(d["clips"][:4],0)}</div>',False),cr))
+      +wrap(sub(d["clips_sub"])+hitag("number 01 is the one you give away")+f'<div class="clipw2">{clipcards(d["clips"][:4],0)}</div>',False),cr))
     P.append(page(5,TOTAL,H('The 8 videos','to make','four more')
-      +wrap(f'<div class="clipw2">{clipcards(d["clips"][4:],4)}</div>'+cbar(d["cta4"][0],d["cta4"][1]),False),cr))
+      +wrap(hitag("these four are the ones they pay for")+f'<div class="clipw2">{clipcards(d["clips"][4:],4)}</div>'+cbar(d["cta4"][0],d["cta4"][1]),False),cr))
 
     # ---------------- 6 how to make the first one ----------------
     mk=''.join(f'<div class="mk">{numtile(k+1,k,56)}<div class="mkb"><div class="mkt"><b>{E(t)}</b><span class="min">{E(mins)}</span></div>'
                f'<p>{mkl(p)}</p>'+(f'<div class="warn">{ic("triangle-alert",13,"#B42318")}{E(w)}</div>' if w else '')+'</div></div>'
                for k,(t,mins,p,w) in enumerate(d['make']))
     P.append(page(6,TOTAL,H('Make the first','one today',"about 40 minutes")
-      +sub(d['make_sub'])
-      +'<div class="pagefill" style="top:208px">'+f'<div class="mkw">{mk}</div>'
+      +sub(d['make_sub'])+hitag("no camera, no editing software")
+      +'<div class="pagefill" style="top:250px">'+f'<div class="mkw">{mk}</div>'
       +'<div style="height:12px"></div>'+cbar(d["cta5"][0],d["cta5"][1],"Get the templates")+'</div>',cr))
 
     # ---------------- 7 the prompts ----------------
@@ -131,16 +131,16 @@ def build_pack(d):
                f'<span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(p)}</div></div>'
                for k,(tag,t,p) in enumerate(d['prompts']))
     P.append(page(7,TOTAL,H('Copy.','Paste. Done.','swap the orange bits')
-      +sub(d['prompt_sub'])+pr
+      +sub(d['prompt_sub'])+hitag("read what comes back out loud")+pr
       +f'<div class="ruleline">{ic("info",15,"#C2410C")}<span><b>One rule:</b> {E(d["prompt_rule"])}</span></div>'
       +'<div style="height:12px"></div>'+cbar(d["cta_pr"][0],d["cta_pr"][1],"Get the prompt pack"),cr))
 
     # ---------------- 8 the rules ----------------
-    rl=''.join(f'<div class="rul">{plate(i,k+2,chip=c)}<b>{E(t)}</b><span>{E(s)}</span></div>'
+    rl=''.join(f'<div class="rul">{plate(i,k+2,chip=c)}<b>{E(t)}</b><span>{mkl(s)}</span></div>'
                for k,(i,t,s,c) in enumerate(d['rules'][:6]))
     br=d['rules'][6]
     P.append(page(8,TOTAL,H('What makes it','actually work','learn these six')
-      +sub(d['rules_sub'])+f'<div class="rulw">{rl}</div>'
+      +sub(d['rules_sub'])+hitag("break these and it will not convert")+f'<div class="rulw">{rl}</div>'
       +f'<div class="bigrule">{numtile(7,0,54)}<div class="brb"><b>{E(br[1])}</b><span>{E(br[2])}</span></div>'
       f'<span class="hand" style="color:#FFB27F;font-size:21px;position:relative;transform:rotate(-3deg)">this one<br>pays you</span></div>'
       +'<div style="height:12px"></div>'+ctab(d["cta6"][0],d["cta6"][1],d["cta6"][2]),cr))
@@ -154,32 +154,31 @@ def build_pack(d):
             +f'</div><span class="hks">{sc*0.5:.1f}s to say</span></div></div>'
             for k,(h,w,u,sc) in enumerate(items))
     P.append(page(9,TOTAL,H('Hooks that','stop the scroll','your first 3 seconds')
-      +wrap(sub("Read it out loud. If it takes longer than three seconds to say, cut it.")+f'<div class="hookw2">{hookcards(d["hooks"][:5],0)}</div>',False),cr))
+      +wrap(sub("Read it out loud. If it takes longer than three seconds to say, cut it.")+hitag("one hook, one video - never two")+f'<div class="hookw2">{hookcards(d["hooks"][:5],0)}</div>',False),cr))
     P.append(page(10,TOTAL,H('Five more','hooks','mix and match')
-      +wrap(f'<div class="hookw2">{hookcards(d["hooks"][5:],5)}</div>'+cbar(d["cta7"][0],d["cta7"][1]),False),cr))
+      +wrap(hitag("test two openings on the same clip")+f'<div class="hookw2">{hookcards(d["hooks"][5:],5)}</div>'+cbar(d["cta7"][0],d["cta7"][1]),False),cr))
 
     # ---------------- 11 find the clients ----------------
-    srch=''.join(f'<div class="srch">{ic("search",14,OR)}<span>{mkl(s)}</span></div>' for s in d['searches'])
-    scr=''.join(f'<div class="scr">{ic(i,14,OR)}<span>{E(t)}</span><i>{E(v)}</i></div>' for i,t,v in d['score'])
-    go=''.join(f'<div class="r">{ic("check",13,"#15803D")}<span>{E(x)}</span></div>' for x in d['green'])
-    no=''.join(f'<div class="r">{ic("x",13,"#B42318")}<span>{E(x)}</span></div>' for x in d['red'])
+    srch=''.join(f'<div class="srch">{ic("search",14,OR)}<span>{mkl(x)}</span></div>' for x in d['searches'])
+    scr=''.join(f'<div class="scr">{ic(i,14,OR)}<span>{mkl(t)}</span><i>{E(v)}</i></div>' for i,t,v in d['score'])
+    go=''.join(f'<div class="r">{ic("check",13,"#15803D")}<span>{mkl(x)}</span></div>' for x in d['green'])
+    no=''.join(f'<div class="r">{ic("x",13,"#B42318")}<span>{mkl(x)}</span></div>' for x in d['red'])
     P.append(page(11,TOTAL,H('Find 20 clinics','in one day','then work top down')
-      +sub(d['find_sub'])
+      +sub(d['find_sub'])+hitag("one city at a time")
       +f'''<div class="prow">
 <div class="pcard"><div class="ph3">{ic("map-pin",18,OR)}<b>Type exactly this into Google Maps</b></div>{srch}
 <div class="hand hinl" style="margin-top:10px;font-size:19px">one city at a time — never "USA"</div></div>
 <div class="pcard"><div class="ph3">{ic("list-checks",18,OR)}<b>Score each one out of 5</b></div>{scr}</div></div>
 <div class="flagw"><div class="flg go"><div class="fh">{ic("thumbs-up",15,"#15803D")}They need you if…</div>{go}</div>
 <div class="flg no"><div class="fh">{ic("thumbs-down",15,"#B42318")}Skip them if…</div>{no}</div></div>'''
-      +'<div class="strip5">'+''.join(f'<div class="st5"><b>Column {j+1}</b><span>{E(x)}</span></div>' for j,x in enumerate(d['columns']))+'</div>'
-      +f'<div class="findnote"><span class="hand">twenty good ones beats two hundred maybes &mdash;<br>finish the list before you make anything</span>{harrow(92,54)}</div>'
+      +h3('Your sheet,','five columns')+'<div class="strip5" style="margin-top:0">'+''.join(f'<div class="st5"><b>Column {j+1}</b><span>{E(x)}</span></div>' for j,x in enumerate(d['columns']))+'</div>'
       +'<div style="position:absolute;left:0;right:0;bottom:86px">'+ctab(d["cta8"][0],d["cta8"][1],d["cta8"][2])+'</div>',cr))
 
     # ---------------- 12 pricing ----------------
     prc=''.join(f'<div class="price{" best" if bst else ""}">{"<span class=tagbest>MOST TAKEN</span>" if bst else ""}<div class="pk">{E(k)}</div><h4>{E(t)}</h4><div class="amt">{E(a)} <small>{E(per)}</small></div><ul>'+''.join(f'<li>{E(x)}</li>' for x in items)+'</ul></div>' for k,t,a,per,items,bst in d['packages'])
     addon=''.join(f'<div class="addrow"><span>{E(a)}</span><b>{E(b)}</b></div>' for a,b in d['addons'])
     P.append(page(12,TOTAL,H('What to sell','and for how much','suggested, not gospel')
-      +'<div class="pagefill">'+sub('Starting points for a mid-size US city. Quote the package, never an hourly rate — the moment you sell hours, you are competing with every editor on earth.')
+      +'<div class="pagefill">'+hitag("quote the package, never an hour")+sub('Starting points for a mid-size US city. Quote the package, never an hourly rate — the moment you sell hours, you are competing with every editor on earth.')
       +f'<div class="pricew">{prc}</div>'
       +f'<div class="addrow h" style="margin:16px 52px 0;position:relative;z-index:2;border-radius:14px 14px 0 0"><span>Add-ons</span><b>Typical price</b></div><div class="addon" style="margin-top:0;border-radius:0 0 18px 18px">{addon}</div>'
       +f'<div class="ruleline">{ic("info",15,"#C2410C")}<span><b>Never discount the price, discount the volume.</b> {E(d["price_rule"])}</span></div>'
@@ -190,31 +189,34 @@ def build_pack(d):
                f'<div class="oarr">{ic("corner-down-right",18,OR)}</div><div class="oa">{mkl(a)}</div></div>'
                for q,w,a in d['objections'])
     P.append(page(13,TOTAL,H('What they say','and your reply','say it in one breath')
-      +sub(d['obj_sub'])
-      +'<div class="pagefill" style="top:200px">'+f'<div class="objw">{ob}</div>'
+      +sub(d['obj_sub'])+hitag("learn the reply, not the theory")
+      +'<div class="pagefill" style="top:244px">'+f'<div class="objw">{ob}</div>'
       +'<div style="height:12px"></div>'+cbar(d["cta10"][0],d["cta10"][1],"Practise with us")+'</div>',cr))
 
     # ---------------- 14 messages ----------------
     msgs=''.join(dm('r',t,k,mkl(b),i) for i,k,t,b in d['messages'])
     P.append(page(14,TOTAL,H('The messages','that get replies','swap the orange bits')
-      +wrap(sub(d["msg_sub"])+msgs
+      +wrap(sub(d["msg_sub"])+hitag("the video goes first, always")+msgs
       +'<div class="ncw" style="margin:8px 0 0">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>',True),cr))
 
     # ---------------- 15 first 30 days ----------------
     tl=''.join(f'<div class="tl">{numtile(k+1,k,52)}<div class="tlb"><div><b>{E(t)}</b><p>{mkl(p)}</p></div><span class="wn">{E(w)}</span></div></div>'
                for k,(t,p,w) in enumerate(d['first30']))
     P.append(page(15,TOTAL,H('Keep them past','month one','this is the real money')
-      +sub(d['f30_sub'])
-      +'<div class="pagefill" style="top:208px">'+f'<div class="tlw">{tl}</div>'
+      +sub(d['f30_sub'])+hitag("deliver early, every single time")
+      +'<div class="pagefill" style="top:250px">'+f'<div class="tlw">{tl}</div>'
       +'<div style="height:12px"></div>'+ctab(d["cta11"][0],d["cta11"][1],d["cta11"][2])+'</div>',cr))
 
     # ---------------- 16 week one ----------------
-    wk=''.join(f'<div class="wk2{" span2" if k==6 else ""}">{numtile(k+1,k,54)}<div class="wb"><b>{E(t)}</b><span>{E(s)}</span>'
-               f'<span class="tgt">{E(g)}</span></div><div class="box"></div></div>'
-               for k,(t,s,g) in enumerate(d['week']))
+    ic_week=["list-checks","clapperboard","send","film","mail","clock","phone"]
+    wk=''.join(f'<div class="wkc">{plate(ic_week[k],k,num=f"0{k+1}",chip=f"Day {k+1}")}'
+               f'<b>{E(t)}</b><span class="d">{mkl(sx)}</span><span class="tgt">{E(g)}</span></div>'
+               for k,(t,sx,g) in enumerate(d['week']))
+    wk+=('<div class="wkc wkend">'+harrow(86,52,flip=True)
+         +'<span class="hand">that is the whole week.<br>one booked call and<br>you are in business.</span></div>')
     P.append(page(16,TOTAL,H('Your first','week','tick them off')
-      +sub(d['week_sub'])
-      +'<div class="pagefill" style="top:208px">'+f'<div class="wkw">{wk}</div>'
+      +sub(d['week_sub'])+hitag("about an hour a day - no more")
+      +'<div class="pagefill" style="top:244px">'+f'<div class="wk3">{wk}</div>'
       +'<div style="height:12px"></div>'+ctab(d["cta12"][0],d["cta12"][1],d["cta12"][2],"Start today")+'</div>',cr))
 
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+CSS+EXTRA+'</style></head><body class="pack">'+''.join(P)+''.join(closing(17,TOTAL))+'</body></html>'
@@ -292,12 +294,12 @@ DENTIST=dict(
 
  # ---- page 8 ----
  rules_sub="Six things that separate a clip a clinic posts from a clip a clinic pays for. Every one of them is free to apply.",
- rules=[("user-round","A face in frame one","A human face in the first frame beats a logo every single time. Open on the dentist, never on the building.","Frame 1"),
-   ("captions","Captions always on","Most of these are watched with the sound off in a waiting room or a bed at 11pm. No captions, no views.","Silent"),
+ rules=[("user-round","A face in frame one","A human face in the [first frame] beats a logo every time. Open on the dentist, never on the building.","Frame 1"),
+   ("captions","Captions always on","Most of these are watched with [the sound off] in a waiting room or a bed at 11pm. No captions, no views.","Silent"),
    ("map-pin","Say the city out loud","\"in [city]\" beats \"near you\". It is the difference between a view and a booking, and it costs you one word.","One word"),
-   ("focus","One idea per video","If the script needs the word 'and', you have two videos. Split it and charge for both.","Split it"),
-   ("eye-off","Never show the drill","No instruments, no needles, no open mouths in the first three seconds. You are selling calm, not clinical.","First 3s"),
-   ("megaphone","One action at the end","'Call or book or DM us' gets none of the three. Pick one and repeat it on screen and out loud.","Pick one"),
+   ("focus","One idea per video","If the script needs the word [and], you have two videos. Split it and charge for both.","Split it"),
+   ("eye-off","Never show the drill","No instruments, no needles, no open mouths in the [first three seconds]. You are selling calm, not clinical.","First 3s"),
+   ("megaphone","One action at the end","'Call or book or DM us' gets [none of the three]. Pick one and repeat it on screen and out loud.","Pick one"),
    ("clock","Post at 8pm, not 9am","People book dentists at night, lying in bed, when the tooth hurts. Deliver the clips ready to post in the evening slot and say so when you hand them over — it is the kind of detail that gets you kept on.","")],
  cta6=("Rules like these for every niche","We keep a tested list for dentists, realtors, gyms and more.","Members get the current one each month, with the examples that prove it."),
 
@@ -317,19 +319,19 @@ DENTIST=dict(
  # ---- page 11 ----
  find_sub="Twenty is the number. Fewer and you will take a bad client out of fear; more and you will never send anything. Build the list in one sitting, in a spreadsheet, and work down it.",
  searches=["dentist [city name]","cosmetic dentist near [suburb]","invisalign provider [city name]","emergency dentist [city name]"],
- score=[("star","Rating between 4.3 and 4.8","sweet spot"),
-   ("message-square","More than 80 Google reviews","has budget"),
-   ("camera","Instagram quiet for 2+ months","has a gap"),
+ score=[("star","Rating between [4.3 and 4.8]","sweet spot"),
+   ("message-square","More than [80] Google reviews","has budget"),
+   ("camera","Instagram quiet for [2+ months]","has a gap"),
    ("image","Website hero is a stock photo","needs you"),
    ("megaphone","Already running Google Ads","spends money")],
- green=["Reviews mention 'nervous', 'anxious' or 'gentle' — that is your video angle, written for you",
+ green=["Reviews mention [nervous], [anxious] or [gentle] - that is your video angle, written for you",
    "The owner's name is on the door. One decision maker, one yes",
    "They post photos but no video at all",
    "They sell one high-value treatment: implants, aligners, veneers"],
- red=["Under 20 reviews — no patients means no budget",
+ red=["Under [20 reviews] - no patients means no budget",
    "A corporate chain — the decision sits three cities away",
    "A video agency already credited in their bio",
-   "Rating under 4.0 — your video will not fix their real problem"],
+   "Rating under [4.0] - your video will not fix their real problem"],
  cta8=("Finding the list is the easy half","Members get the spreadsheet, the scoring sheet and the city picked with them.","Then we check the first ten before anyone sends a message."),
 
  # ---- page 12 ----
@@ -367,13 +369,13 @@ DENTIST=dict(
 
  # ---- page 16 ----
  week_sub="Seven days, seven jobs, about an hour each. Do them in order and do not skip day 1 — the list is what makes the rest of the week possible.",
- week=[("Pick one city, list 20 clinics","Use the searches and the scorecard on page 11. Spreadsheet, five columns, done in one sitting.","target: 20 rows"),
-   ("Make the 'Meet the dentist' clip","For your top-scoring clinic only. Follow the five steps on page 6.","target: 1 finished clip"),
-   ("Send message 1 to five clinics","Video attached, no price mentioned. Evening, not morning.","target: 5 DMs sent"),
-   ("Make two more clips while you wait","Video 02 and 03 from page 4. Different clinics, so you have samples ready.","target: 3 clips total"),
-   ("Send the cold email to ten more","Message 2 on page 14. The subject line matters more than the body.","target: 10 emails"),
-   ("Follow up with everyone from day 3","One line, no pressure. Then stop - two follow-ups is the limit.","target: 5 follow-ups"),
-   ("Book one call and quote a package","Use the prices on page 12 and the answers on page 13. One booked call is a successful week.","target: 1 call booked")],
+ week=[("Pick one city, list 20 clinics","Use the searches and scorecard on page 11. Spreadsheet, [five columns], one sitting.","target: 20 rows"),
+   ("Make the 'Meet the dentist' clip","For your [top-scoring] clinic only. Follow the five steps on page 6.","target: 1 finished clip"),
+   ("Send message 1 to five clinics","Video attached, [no price] mentioned. [Evening], not morning.","target: 5 DMs sent"),
+   ("Make two more clips while you wait","Video 02 and 03 from page 4. [Different clinics], so you have samples ready.","target: 3 clips total"),
+   ("Send the cold email to ten more","Message 2 on page 14. The [subject line] matters more than the body.","target: 10 emails"),
+   ("Follow up with everyone from day 3","One line, no pressure. Then stop - [two follow-ups] is the limit.","target: 5 follow-ups"),
+   ("Book one call and quote a package","Use the prices on page 12 and the answers on page 13. [One booked call] is a successful week.","target: 1 call booked")],
  cta12=("You don't have to do week one alone","Post your first clip and get it fixed the same day","Members send their work in and get it pulled apart, kindly, by people doing exactly the same thing."),
 )
 

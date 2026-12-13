@@ -120,6 +120,26 @@ NP = '''
 .pack .pc{margin-bottom:12px;padding:15px}
 .pack .ptxt{padding:14px 16px;font-size:14.5px;line-height:1.62}
 .pack .pch{margin-bottom:11px}
+/* body emphasis: orange word, not a yellow block */
+mark{background:transparent;color:OR;font-weight:700;padding:0}
+.srch mark{background:OR;color:#fff;border-radius:6px;padding:1px 7px;font-weight:700}
+.oa mark{background:#fff;color:OR;border-radius:6px;padding:1px 7px;font-weight:700}
+.ruleline mark{color:#C2410C}
+.wkc mark,.rul mark,.flg mark,.scr mark{color:#C2410C}
+/* highlighter handwritten tag (first-guide signature) */
+.hitag{display:inline-block;font-family:Caveat;font-weight:700;font-size:19px;line-height:1;color:#2a2318;
+  background:linear-gradient(180deg,#FFF3C4,#FFE9A3);border-radius:5px;padding:5px 12px 6px;margin-bottom:8px;
+  box-shadow:0 2px 6px rgba(180,140,20,.18);position:relative;z-index:3;white-space:nowrap;margin-left:52px}
+.hitag.b{background:linear-gradient(180deg,#FFE3CF,#FFD2B2)}
+/* week plate cards */
+.wk3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 52px;position:relative;z-index:2;flex:1;grid-auto-rows:1fr}
+.wkc{background:#fff;border:1px solid #ececef;border-radius:18px;padding:11px 11px 13px;box-shadow:0 10px 26px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.wkc .p3d{height:72px;margin-bottom:9px}
+.wkc b{display:block;font-size:14.5px;letter-spacing:-.015em;padding:0 3px;line-height:1.2}
+.wkc span.d{display:block;font-size:11.5px;line-height:1.4;color:GRY;margin-top:5px;padding:0 3px}
+.wkc .tgt{display:inline-block;margin-top:auto;padding-top:9px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#C2410C}
+.wkend{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:10px}
+.wkend .hand{font-size:22px;line-height:1.15;transform:rotate(-2deg)}
 /* week target chip */
 .wk2 .tgt{display:inline-block;margin-top:7px;font-size:9.5px;font-weight:800;letter-spacing:.06em;background:#FFF1E6;color:#C2410C;border-radius:20px;padding:3px 9px}
 '''.replace('OR',OR).replace('INK',INK).replace('GRY',G).replace('CC',CC)

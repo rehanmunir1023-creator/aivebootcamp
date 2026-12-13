@@ -54,7 +54,8 @@ def foot(n,total,dark=False): return f'<div class="pf{" dark" if dark else ""}">
 def page(n,total,body,crumb):
     return f'<div class="pg"><div class="orb"></div><div class="grid"></div><div class="wm">{MARK}</div><div class="ph">{LOGO}<span class="crumb">{crumb}</span></div>{body}{foot(n,total)}</div>'
 def H(a,b,note=''):
-    return f'<div class="h2">{E(a)} <span class="ser">{E(b)}</span></div>'+(f'<div class="hand hn2">{E(note)}</div>' if note else '')
+    n=f'<div class="hand hnote">{E(note)}</div>' if note else ''
+    return f'<div class="h2row"><div class="h2">{E(a)} <span class="ser">{E(b)}</span></div>{n}</div>'
 
 def split_title(t):
     w=t.split(': ',1)

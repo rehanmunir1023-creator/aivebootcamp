@@ -2,6 +2,7 @@
 import asyncio, os
 from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, page, H, foot, closing, render, GRADS)
 from breakdown import EXTRA as BD_EXTRA, wrap, NOTES
+from np_visuals import thumb, dm, GR
 
 SKOOL="https://www.skool.com/ai-video-editing-bootcamp-1248/about"
 
@@ -76,37 +77,46 @@ def cbar(b,s,btn="See the Bootcamp"):
     return f'<a class="cbar" href="{SKOOL}"><div><b>{E(b)}</b><br><span>{E(s)}</span></div><span class="mini">{btn} →</span></a>'
 
 def build_pack(d):
-    total=7+3; nm=d['niche']
+    total=9+3; nm=d['niche']
     stats=''.join(f'<div class="npg"><div class="ici">{ic(i,16,OR)}</div><b>{b}</b><span>{E(s)}</span></div>' for i,b,s in d['stats'])
     p1=f'''<div class="pg npcov"><div class="orb o1"></div><div class="grid"></div>
 <div class="ph">{LOGO}<span class="crumb">Niche Pack · {E(nm)}</span></div>
 <div class="nph"><span class="npkick">{ic("crown",13,"#fff")} Free niche pack</span>
 <h1>{E(d["h1a"])}<br><span class="ser">{E(d["h1b"])}</span></h1><p>{E(d["sub"])}</p></div>
 <img class="npav" src="{B}av/point.png">
+<div class="npstrip">{''.join(thumb(k,i,du,c,person=(k==0),w=104) for k,(i,du,c) in enumerate(d['cover_thumbs']))}
+<div class="npsnote"><b>{E(d['strip_h'])}</b><span>{E(d['strip_s'])}</span></div></div>
 <div class="npgrid">{stats}</div>
 <div style="position:absolute;left:52px;right:52px;bottom:118px">{ctab(d["cta1"][0],d["cta1"][1],d["cta1"][2],"Get the full system")}</div>
 {foot(1,total)}</div>'''
-    why=''.join(f'<div class="steal"><div class="sh"><div class="si" style="background:{GRADS[k%len(GRADS)]}">{ic(i,18,"#fff")}</div><b>{E(t)}</b></div><p>{mkl(p)}</p><div class="at" style="color:#12A150">{E(sl)}</div></div>' for k,(i,t,p,sl) in enumerate(d['why']))
+    why=''.join(f'<div class="why2"><div class="wi" style="background:{GR[k%len(GR)]}">{ic(i,22,"#fff")}</div><b>{E(t)}</b><p>{mkl(p)}</p><div class="sl">{ic("banknote",15,"#12A150")}{E(sl)}</div></div>' for k,(i,t,p,sl) in enumerate(d['why'][:4]))
     p2=page(2,total,H('Why clinics','buy video','what they really want')
-      +wrap(f'<div class="stealw" style="flex:1;grid-auto-rows:1fr">{why}</div>'+ctab(d["cta2"][0],d["cta2"][1],d["cta2"][2]),False),'Niche Pack · '+nm)
-    clips=''.join(f'<div class="clip"><div class="clipn" style="background:{GRADS[k%len(GRADS)]}">{k+1}</div><div><b>{E(t)}</b><p>{mkl(p)}</p><div class="meta">'+''.join(f'<i>{E(m)}</i>' for m in mt)+'</div></div></div>' for k,(t,p,mt) in enumerate(d['clips']))
+      +wrap(f'<div class="whyw">{why}</div>'+ctab(d["cta2"][0],d["cta2"][1],d["cta2"][2]),False),'Niche Pack · '+nm)
+    def clipcards(items,off):
+        return ''.join(f'<div class="clip2">'+thumb(off+k,ic_,mt[0],cap,person=(off+k==0))+f'<div class="cb2"><span class="no">VIDEO {off+k+1:02d}</span><b>{E(t2)}</b><p>{mkl(p)}</p><div class="meta">'+''.join(f'<i>{E(m)}</i>' for m in mt)+'</div></div></div>' for k,(t2,p,mt,ic_,cap) in enumerate(items))
     p3=page(3,total,H('The 8 videos','to make','start with number 1')
-      +wrap(f'<p class="sub" style="margin-bottom:12px">{E(d["clips_sub"])}</p><div class="clipw">{clips}</div>',False),'Niche Pack · '+nm)
-    hooks=''.join(f'<div class="hook"><span class="hookn">{k+1:02d}</span><q>{E(h)}</q><span>{E(w)}</span></div>' for k,(h,w) in enumerate(d['hooks']))
-    p4=page(4,total,H('Hooks that','stop the scroll','your first 3 seconds')
-      +wrap(f'<div class="hookw">{hooks}</div>'+cbar(d["cta3"][0],d["cta3"][1]),False),'Niche Pack · '+nm)
+      +wrap(f'<p class="sub" style="margin-bottom:12px">{E(d["clips_sub"])}</p><div class="clipw2">{clipcards(d["clips"][:4],0)}</div>',False),'Niche Pack · '+nm)
+    p3b=page(4,total,H('The 8 videos','to make','four more')
+      +wrap(f'<div class="clipw2">{clipcards(d["clips"][4:],4)}</div>'+cbar(d["cta3b"][0],d["cta3b"][1]),False),'Niche Pack · '+nm)
+    def hookcards(items,off):
+        return ''.join(f'<div class="hook2"><div class="hkn" style="background:{GR[(off+k)%len(GR)]}">{off+k+1:02d}</div><div><q>{E(h)}</q><span>{E(w)}</span></div></div>' for k,(h,w) in enumerate(items))
+    p4=page(5,total,H('Hooks that','stop the scroll','your first 3 seconds')
+      +wrap(f'<p class="sub" style="margin-bottom:10px">Read it out loud. Longer than 3 seconds, cut it.</p><div class="hookw2">{hookcards(d["hooks"][:5],0)}</div>',False),'Niche Pack · '+nm)
+    p4b=page(6,total,H('Five more','hooks','mix and match')
+      +wrap(f'<div class="hookw2">{hookcards(d["hooks"][5:],5)}</div>'+cbar(d["cta3"][0],d["cta3"][1]),False),'Niche Pack · '+nm)
     pr=''.join(f'<div class="price{" best" if bst else ""}">{"<span class=tagbest>MOST TAKEN</span>" if bst else ""}<div class="pk">{E(k)}</div><h4>{E(t)}</h4><div class="amt">{E(a)} <small>{E(per)}</small></div><ul>'+''.join(f'<li>{E(x)}</li>' for x in items)+'</ul></div>' for k,t,a,per,items,bst in d['packages'])
     addon=''.join(f'<div class="addrow"><span>{E(a)}</span><b>{E(b)}</b></div>' for a,b in d['addons'])
-    p5=page(5,total,H('What to sell','and for how much','suggested prices')
+    p5=page(7,total,H('What to sell','and for how much','suggested prices')
       +'<div class="pagefill">'+f'<p class="sub" style="margin-bottom:12px">Suggested starting points for a US city. Check what your area supports before you quote.</p><div class="pricew">{pr}</div><div class="addrow h" style="margin:16px 52px 0;position:relative;z-index:2;border-radius:14px 14px 0 0"><span>Add-ons</span><b>Typical price</b></div><div class="addon" style="margin-top:0;border-radius:0 0 18px 18px">{addon}</div>'
       +'<div style="flex:1;min-height:10px"></div>'+ctab(d["cta4"][0],d["cta4"][1],d["cta4"][2])+'</div>','Niche Pack · '+nm)
-    msgs=''.join(f'<div class="pc"><div class="pch"><div class="pri">{ic(i,18,"#fff")}</div><div class="pcn"><span>{E(k)}</span><b>{E(t)}</b></div><span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(b)}</div></div>' for i,k,t,b in d['messages'])
-    p6=page(6,total,H('The messages','that get replies','swap the orange bits')
-      +wrap(f'<p class="sub" style="margin-bottom:10px">{E(d["msg_sub"])}</p>'+msgs+'<div class="ncw" style="margin-top:4px">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>',True),'Niche Pack · '+nm)
+    msgs=''.join(dm('r',t,k,mkl(b),i) for i,k,t,b in d['messages'])
+    p6=page(8,total,H('The messages','that get replies','swap the orange bits')
+      +wrap(f'<p class="sub" style="margin-bottom:12px">{E(d["msg_sub"])}</p>'+msgs
+      +'<div class="ncw" style="margin:8px 0 0">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>',True),'Niche Pack · '+nm)
     wk=''.join(f'<div class="wk"><span class="wkd">{E(a)}</span><b>{E(b)}</b><div class="box"></div></div>' for a,b in d['week'])
-    p7=page(7,total,H('Your first','week','tick them off')
+    p7=page(9,total,H('Your first','week','tick them off')
       +wrap(f'<div class="weekw">{wk}</div>'+ctab(d["cta5"][0],d["cta5"][1],d["cta5"][2],"Start today"),False),'Niche Pack · '+nm)
-    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+CSS+EXTRA+'</style></head><body>'+p1+p2+p3+p4+p5+p6+p7+''.join(closing(8,total))+'</body></html>'
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+CSS+EXTRA+'</style></head><body class="pack">'+p1+p2+p3+p3b+p4+p4b+p5+p6+p7+''.join(closing(10,total))+'</body></html>'
 
 DENTIST=dict(
  niche="Dental clinics", who="dental clinics", h1a="The dental clinic", h1b="video pack.",
@@ -121,14 +131,18 @@ DENTIST=dict(
    ("clock","They have no time to edit","The dentist is in surgery all day. They don't want software, they want finished clips in their inbox.","Sell: done-for-you, delivered ready to post")
  ],
  clips_sub="Make number 1 first and send it free. It is the sample that starts the conversation.",
- clips=[("Meet the dentist","A 30-second introduction: name, why they do this work, what a nervous patient can expect. Warm, no jargon.",["30s","9:16","Reels + website"]),
-   ("One treatment explained","Pick the treatment they most want to sell. Explain it in plain words with simple on-screen steps.",["45s","Captions","Reels"]),
-   ("A review brought to life","Take one written review and build it as a quote card sequence with calm motion.",["20s","No filming","Reels + Stories"]),
-   ("Before and after","Their own case photos, revealed with a clean wipe. Only with the patient's written permission.",["15s","Photos only","Reels"]),
-   ("Price and payment plans","The question everyone asks and nobody answers publicly. Clear figures, no surprises.",["30s","Text-led","Reels + site"]),
-   ("What to expect on day one","Walk through the first visit, step by step, so the fear drops before they call.",["45s","Captions","Site + ads"]),
-   ("The myth buster","One common belief about dental work, answered in 20 seconds by the dentist.",["20s","Series","Reels"]),
-   ("The offer clip","Whatever they are pushing this month: a check-up offer, whitening, free consultation. One clear action.",["20s","Ad-ready","Meta ads"])],
+ clips=[("Meet the dentist","A 30-second introduction: name, why they do this work, what a nervous patient can expect. Warm, no jargon.",["30s","9:16","Reels + website"],"user-round","MEET DR. [NAME]"),
+   ("One treatment explained","Pick the treatment they most want to sell. Explain it in plain words with simple on-screen steps.",["45s","Captions","Reels"],"smile","HOW IT WORKS"),
+   ("A review brought to life","Take one written review and build it as a quote card sequence with calm motion. Nothing to film.",["20s","No filming","Reels + Stories"],"quote","REAL PATIENT"),
+   ("Before and after","Their own case photos, revealed with a clean wipe. Only with the patient's written permission.",["15s","Photos only","Reels"],"star","BEFORE / AFTER"),
+   ("Price and payment plans","The question everyone asks and nobody answers publicly. Clear figures, no surprises.",["30s","Text-led","Reels + site"],"banknote","WHAT IT COSTS"),
+   ("What to expect on day one","Walk through the first visit, step by step, so the fear drops before they call.",["45s","Captions","Site + ads"],"calendar-check","YOUR FIRST VISIT"),
+   ("The myth buster","One common belief about dental work, answered in 20 seconds by the dentist.",["20s","Series","Reels"],"flame","IS THIS TRUE?"),
+   ("The offer clip","Whatever they are pushing this month: a check-up offer, whitening, free consultation. One clear action.",["20s","Ad-ready","Meta ads"],"megaphone","THIS MONTH ONLY")],
+ cover_thumbs=[("user-round","0:30","MEET DR. [NAME]"),("smile","0:45","HOW IT WORKS"),("star","0:15","BEFORE / AFTER")],
+ strip_h="This is what you hand them.",
+ strip_s="Three finished clips, made by chatting with AI. No camera, no editing software, about 15 minutes each.",
+ cta3b=("All 8 of these are one template each","Members get the template, the prompt and the feedback."),
  hooks=[("Nervous about the dentist? Watch this first.","Names the feeling that stops people booking."),
    ("This is what [treatment] actually costs in [city].","Price plus place beats every clever line."),
    ("Your first visit, start to finish — in 40 seconds.","Removes the fear of the unknown."),

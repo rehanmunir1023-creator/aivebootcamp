@@ -1,6 +1,6 @@
 # AIVEB template #2 — Video Breakdown ("we watched it, here's what matters")
 import asyncio, os, re
-from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, WMC, page, H, foot, closing, render, GRADS)
+from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, WMC, SKOOL, page, H, foot, closing, render, GRADS)
 
 EXTRA = '''
 .bdcov{background:linear-gradient(160deg,#101114 0%,#1d1d1f 45%,#2a1708 100%);color:#fff}
@@ -58,9 +58,22 @@ EXTRA = '''
 .pagefill .fillnote{margin-top:16px}
 '''.replace('OR',OR).replace('INK',INK).replace('GRY',G).replace('CC',CC)
 
-NOTES='<div class="fillnote"><div class="fnh">'+ic('file-text',15,OR)+'<b>Your notes</b><span>what you tried, what to fix next time</span></div><div class="fnbody"></div></div>'
-def wrap(body, notes=True):
-    return '<div class="pagefill">'+body+(NOTES if notes else '')+'</div>'
+def worknote(title, why, prompts, hand='fill this in before you close it', fit=False, rules=True):
+    """A fill-in worksheet block: says what it is for, asks specific questions, then ruled space."""
+    qs=''.join(f'<div class="q"><i>{k+1}</i><span>{E(q)}</span><u></u></div>' for k,q in enumerate(prompts))
+    return (f'<div class="fillnote{" fit" if fit else ""}"><div class="fnh">'+ic('square-pen',15,OR)
+            +f'<b>{E(title)}</b><em class="hand">{E(hand)}</em></div>'
+            +f'<div class="fnwhy">{E(why)}</div>'
+            +f'<div class="fnq">{qs}</div>'+('<div class="fnbody"></div>' if rules else '')+'</div>')
+
+NOTES=worknote('Work it out here','this page is only useful if you answer these',
+               ['What you tried','What worked','What to fix next time'])
+
+def wrap(body, notes=True, note=None, after=''):
+    """notes=True adds the default block; note=(title, why, [questions]) adds a page-specific one.
+       after= goes inside the page-fill column, below the notes block."""
+    nb = worknote(*note) if note else (NOTES if notes else '')
+    return '<div class="pagefill">'+body+nb+after+'</div>' 
 
 def secs(t):
     p=[int(x) for x in t.split(':')]
@@ -88,7 +101,10 @@ def build_breakdown(d):
       +wrap(f'<div class="chmap">{rows}</div>'
       +f'<div class="h3" style="margin-top:18px">If you only have 10 minutes <span class="ser" style="color:{OR}">watch this</span></div>'
       +f'<div class="tip2">{ic("timer",18,CC)}<div><b>{E(d["short_path"][0])}</b>{E(d["short_path"][1])}</div></div>'
-      +f'<div class="h3">What it does <span class="ser" style="color:{OR}">not cover</span></div><div class="ncw">{skipw}</div>'),'Weekly Breakdown')
+      +f'<div class="h3">What it does <span class="ser" style="color:{OR}">not cover</span></div><div class="ncw">{skipw}</div>',
+      note=('Before you watch','set a target now, so the 33 minutes are not just watching',
+            ['Chapters you will actually watch','The one thing you will try first'],
+            'two minutes, then press play')),'Weekly Breakdown')
     # p3 steal
     st=''.join(f'<div class="steal"><div class="sh"><div class="si" style="background:{GRADS[k%len(GRADS)]}">{ic(i,18,"#fff")}</div><b>{E(t)}</b></div><p>{mkl(p)}</p><div class="at">▶ {tm} in the video</div></div>' for k,(i,t,p,tm) in enumerate(d['steal']))
     p3=page(3,total,H('What to','steal','the whole value in 6 cards')+wrap(f'<p class="sub" style="margin-bottom:12px">Each one is something you can use on a client video this week.</p><div class="stealw">{st}</div>',False),'Weekly Breakdown')
@@ -96,7 +112,14 @@ def build_breakdown(d):
     ap=''.join(f'<div class="app"><div class="a1">{ic(i,16,OR)}{E(a)}</div><div class="a2">{mkl(b)}</div><div class="a3">{mkl(c)}</div></div>' for i,a,b,c in d['apply'])
     p4=page(4,total,H('Turn it into','paid work','this is the point')
       +wrap('<div class="apph"><span>Takeaway</span><span>Do this in your edit</span><span>Sell it as</span></div>'+f'<div class="applyw">{ap}</div>'
-      +f'<div class="h3">This week\'s <span class="ser" style="color:{OR}">task</span></div><div class="tip2">{ic("trophy",18,CC)}<div><b>{E(d["task"][0])}</b>{E(d["task"][1])}</div></div>'),'Weekly Breakdown')
+      +f'<div class="h3">This week\'s <span class="ser" style="color:{OR}">task</span></div><div class="tip2">{ic("trophy",18,CC)}<div><b>{E(d["task"][0])}</b>{E(d["task"][1])}</div></div>',
+      note=('Price it before you forget','the takeaways above are only worth something once they have a number on them',
+            ['Which takeaway you will sell first','What you will charge for it','Who you are sending it to this week'],
+            'a watched video with no price is just entertainment', True),
+      after=f'<a class="join bdjoin" href="{SKOOL}">{qr(SKOOL)}<div><div class="k" style="color:#FFB27F">We break one of these down every week</div>'
+      +'<div class="jt2">Get the breakdown, the templates and the feedback</div>'
+      +'<div class="js2">Members bring the clip they made from it and we pull it apart together.</div></div>'
+      +f'<span class="btn">Join the Bootcamp {ic("arrow-right",14,"#fff")}</span></a>'),'Weekly Breakdown')
     return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+CSS+EXTRA+'</style></head><body>'+p1+p2+p3+p4+''.join(closing(5,total))+'</body></html>'
 
 DATA=dict(
@@ -131,3 +154,11 @@ if __name__=='__main__':
     h=B+'html/breakdown-sample.html'; open(h,'w').write(build_breakdown(DATA))
     out=B+'out/AIVEB Breakdown - Claude Just Destroyed Every Video Editing Tool.pdf'
     asyncio.run(render([(h,out)])); print(out)
+
+
+def worknote_bar(label, fields, hand=''):
+    """A one-line fill-in strip, for pages with no room for the full worksheet."""
+    fs=''.join(f'<span class="wbf"><b>{E(f)}</b><u></u></span>' for f in fields)
+    h=f'<em class="hand">{E(hand)}</em>' if hand else ''
+    return ('<div class="wbar">'+ic('square-pen',14,OR)
+            +f'<b class="wbl">{E(label)}</b>{fs}{h}</div>')

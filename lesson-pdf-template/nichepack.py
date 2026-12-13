@@ -1,7 +1,7 @@
 # AIVEB template #3 — Niche Pack (sales-led giveaway for US local businesses)
 import asyncio, os
 from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, WMC, page, H, foot, closing, render, GRADS)
-from breakdown import EXTRA as BD_EXTRA, wrap, NOTES
+from breakdown import EXTRA as BD_EXTRA, wrap, NOTES, worknote, worknote_bar
 from np_visuals import thumb, dm, GR, P3, plate, numtile, harrow, hul, hcirc, hitag, h3
 from np_css import NP
 
@@ -197,7 +197,9 @@ def build_pack(d):
     msgs=''.join(dm('r',t,k,mkl(b),i) for i,k,t,b in d['messages'])
     P.append(page(14,TOTAL,H('The messages','that get replies','swap the orange bits')
       +wrap(sub(d["msg_sub"])+hitag("the video goes first, always")+msgs
-      +'<div class="ncw" style="margin:8px 0 0">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>',True),cr))
+      +'<div class="ncw" style="margin:8px 0 0">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>'
+      +worknote_bar('Before you send, write it down:',
+                    ['Clinic','Date sent','Follow up on'],'two follow-ups, then stop'), False),cr))
 
     # ---------------- 15 first 30 days ----------------
     tl=''.join(f'<div class="tl">{numtile(k+1,k,52)}<div class="tlb"><div><b>{E(t)}</b><p>{mkl(p)}</p></div><span class="wn">{E(w)}</span></div></div>'

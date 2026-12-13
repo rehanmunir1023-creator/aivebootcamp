@@ -62,10 +62,27 @@ def split_title(t):
     w=t.split(' ')
     return ' '.join(w[:len(w)//2]),' '.join(w[len(w)//2:])
 
+def cover_stage(l):
+    steps=l['steps']; pr=l['prompts']
+    road=' → '.join(s[0] for s in steps[:3])
+    if pr:
+        q=pr[0][1]; q=(q[:118].rsplit(' ',1)[0]+'…') if len(q)>120 else q
+        chat=f'''<div class="win" style="width:390px"><div class="bar"><i></i><i></i><i></i><b>Claude · HyperFrames</b></div>
+<div class="msg me">{E(q)}</div><div class="msg ai">On it. Plan: <b>{E(road)}</b></div></div>'''
+    else:
+        chat='<div class="win" style="width:390px"><div class="bar"><i></i><i></i><i></i><b>Your plan</b></div>'+''.join(f'<div class="msg ai"><b>{k+1}.</b> {E(s[0])}</div>' for k,s in enumerate(steps[:4]))+'</div>'
+    task=E(l['task'][0]) if l.get('task') else ''
+    return f'''<div class="stage">{chat}
+<img class="stage-av" src="{B}av/point.png">
+<div class="float f1"><b>{len(steps)}</b><span>steps, with video times</span></div>
+<div class="outc"><span class="k" style="color:{OR}">You finish with</span>{task}</div></div>'''
+
 def build(l,nxt=None):
     crumb=f'{l["course"][3:]} · Lesson {l["no"]}'
     steps=l['steps']; prompts=l['prompts']; deeper=l['deeper']
-    per=3; stp=[steps[i:i+per] for i in range(0,len(steps),per)]
+    import math
+    npg=max(1,math.ceil(len(steps)/3)); per=math.ceil(len(steps)/npg)
+    stp=[steps[i:i+per] for i in range(0,len(steps),per)]
     total=2+len(stp)+2+3
     P=[]
     # cover
@@ -76,6 +93,7 @@ def build(l,nxt=None):
 <img class="cov-av" src="{B}av/wave.png">
 <div class="ct"><div class="eyebrow">{E(l["course"][3:])}</div><h1 style="font-size:54px">{E(t1)}<br><span class="ser">{E(t2)}</span></h1>
 <p>{E(tw)}</p></div>
+{cover_stage(l)}
 <div class="covst"><div><b>{len(steps)} steps</b><span>with video times</span></div><div><b>{len(prompts)} prompt{"s" if len(prompts)!=1 else ""}</b><span>copy and paste</span></div><div><b>{len(deeper)} links</b><span>to go deeper</span></div><div><b>1 task</b><span>post it for feedback</span></div></div>
 <div class="watch" style="position:absolute;left:52px;right:52px;bottom:120px;z-index:2">{qr(top[2])}<div><div class="k" style="color:{OR}">Watch first · scan or tap</div><div class="wt">{E(top[1])}</div><div class="ws">{E(top[0])} · all credit to the creator</div></div><a class="btn" href="{E(top[2])}">{ic("play",14,"#fff")} Watch</a></div>
 {foot(1,total)}</div>''')
@@ -87,9 +105,9 @@ def build(l,nxt=None):
     # steps pages
     pg=3
     for gi,grp in enumerate(stp):
-        a=gi*per+1; b=gi*per+len(grp); body=H('Step' if a==b else 'Steps', str(a) if a==b else f'{a}–{b}')
+        a=sum(len(x) for x in stp[:gi])+1; b=a+len(grp)-1; body=H('Step' if a==b else 'Steps', str(a) if a==b else f'{a}–{b}')+'<div class="stepwrap">'
         for k,s in enumerate(grp):
-            n=gi*per+k+1; icon=pick(s[0]); g=GRADS[(n-1)%len(GRADS)]
+            n=a+k; icon=pick(s[0]); g=GRADS[(n-1)%len(GRADS)]
             tmlink=''
             if s[1]:
                 u=top[2]
@@ -100,7 +118,8 @@ def build(l,nxt=None):
             lis=''.join(f'<li>{mkl(x)}</li>' for x in s[2])
             body+=f'''<div class="stx"><div class="stxa" style="background:{g}"><div class="btg"></div><div class="btgl sm">{ic(icon,22,"#fff")}</div></div>
 <div class="stxb"><span class="stxs">Step {n} of {len(steps)}</span><h3>{E(s[0])}</h3><ul>{lis}</ul>{tmlink}</div></div>'''
-        P.append(page(pg,total,body,crumb)); pg+=1
+        notes='<div class="fillnote"><div class="fnh">'+ic('file-text',15,OR)+'<b>Notes</b><span>what you tried, what to fix next time</span></div><div class="fnbody"></div></div>'
+        P.append(page(pg,total,body+notes+'</div>',crumb)); pg+=1
     # prompts + sell
     pr=''.join(f'<div class="pc"><div class="pch"><div class="pri">{ic("message-square-text",18,"#fff")}</div><div class="pcn"><span>Prompt {k+1}</span><b>{E(a)}</b></div><span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(b)}</div></div>' for k,(a,b) in enumerate(prompts))
     sell='<div class="sellhero" style="grid-template-columns:1fr"><div class="shl"><div class="k" style="color:#FFB27F">Sell it</div>'+''.join(f'<p style="color:#e8e8ed;font-size:13.5px;margin-top:8px">{mkl(x.split(" ",1)[1])}</p>' for x in l['sell'])+'</div></div>'

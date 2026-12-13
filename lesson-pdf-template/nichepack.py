@@ -1,6 +1,6 @@
 # AIVEB template #3 — Niche Pack (sales-led giveaway for US local businesses)
 import asyncio, os
-from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, page, H, foot, closing, render, GRADS)
+from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, WMC, page, H, foot, closing, render, GRADS)
 from breakdown import EXTRA as BD_EXTRA, wrap, NOTES
 from np_visuals import thumb, dm, GR, P3, plate, numtile, harrow, hul, hcirc, hitag, h3
 from np_css import NP
@@ -70,7 +70,7 @@ def build_pack(d):
     P=[]
     # ---------------- 1 cover ----------------
     stats=''.join(f'<div class="npg"><div class="ici">{ic(i,16,OR)}</div><b>{b}</b><span>{E(s)}</span></div>' for i,b,s in d['stats'])
-    P.append(f'''<div class="pg npcov"><div class="orb o1"></div><div class="grid"></div>
+    P.append(f'''<div class="pg npcov"><div class="orb o1"></div><div class="grid"></div>{WMC}
 <div class="ph">{LOGO}<span class="crumb">{cr}</span></div>
 <div class="nph"><span class="npkick">{ic("crown",13,"#fff")} Free niche pack</span>
 <h1>{E(d["h1a"])}<br><span class="ser">{E(d["h1b"])}</span>{hul(232)}</h1><p>{E(d["sub"])}</p></div>

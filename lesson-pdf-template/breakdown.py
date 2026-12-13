@@ -1,6 +1,6 @@
 # AIVEB template #2 — Video Breakdown ("we watched it, here's what matters")
 import asyncio, os, re
-from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, page, H, foot, closing, render, GRADS)
+from builder import (B, OR, INK, G, CC, qr, ic, E, mkl, MARK, LOGO, CSS, WMC, page, H, foot, closing, render, GRADS)
 
 EXTRA = '''
 .bdcov{background:linear-gradient(160deg,#101114 0%,#1d1d1f 45%,#2a1708 100%);color:#fff}
@@ -72,7 +72,7 @@ def build_breakdown(d):
     # p1 cover
     chips=''.join(f'<div class="vchip{" hot" if k==0 else ""}">{ic(i,14,"#fff")}{t}</div>' for k,(i,t) in enumerate(d['chips']))
     stats=''.join(f'<div><b>{b}</b><span>{s}</span></div>' for b,s in d['stats'])
-    p1=f'''<div class="pg bdcov"><div class="orb o1"></div><div class="grid dk"></div>
+    p1=f'''<div class="pg bdcov"><div class="orb o1"></div><div class="grid dk"></div>{WMC}
 <div class="ph">{LOGO}<span class="crumb">Weekly Breakdown · {E(d["date"])}</span></div>
 <div class="bdv"><div class="bdkick">Video breakdown</div><h1>{E(d["title"])}</h1>
 <div class="by">{E(d["creator"])} · {E(d["length"])} · YouTube</div></div>

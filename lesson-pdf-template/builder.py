@@ -18,8 +18,26 @@ def ic(n,s=20,c='currentColor',w=2):
     return t.replace('stroke="currentColor"',f'stroke="{c}"').replace('stroke-width="2"',f'stroke-width="{w}"')
 
 MARK='<span class="mark"><i></i></span>'
-LOGO=f'<div class="logo">{MARK}AI Video Editing Bootcamp</div>'
-CSS=(open(B+'v3.css').read()+open(B+'v5.css').read()).replace('OR',OR).replace('INK',INK).replace('GRY',G).replace('CC',CC)
+LOGO=f'<div class="logo">{MARK}<span class="lgt">AI Video Editing<b>Bootcamp</b></span></div>'
+
+# --- watermark layer: diagonal tiled wordmark + circular brand seal ---
+_WROW='AI VIDEO EDITING BOOTCAMP &middot; MADE BY CHATTING WITH AI &middot; '*4
+def seal(cls=''):
+    return f'''<svg class="wmseal {cls}" viewBox="0 0 200 200" width="196" height="196">
+<defs><path id="sp" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+<circle cx="100" cy="100" r="95" fill="none" stroke="#1d1d1f" stroke-width="1.2"/>
+<circle cx="100" cy="100" r="58" fill="none" stroke="#1d1d1f" stroke-width="1"/>
+<circle cx="100" cy="100" r="54" fill="none" stroke="#1d1d1f" stroke-width=".6" stroke-dasharray="1 5" stroke-linecap="round"/>
+<text font-family="Inter Display,Inter" font-size="11.5" font-weight="800" letter-spacing="2.9" fill="#1d1d1f">
+<textPath xlink:href="#sp" href="#sp" startOffset="0">AI VIDEO EDITING BOOTCAMP &#183; FREE TO SHARE &#183; </textPath></text>
+<rect x="80" y="82" width="40" height="40" rx="12" fill="#1d1d1f"/>
+<path d="M95 94 L110 102 L95 110 Z" fill="#FBFAF8"/>
+<circle cx="122" cy="80" r="6" fill="#FF6A13"/></svg>'''
+WMTILE=('<div class="wmt">'+''.join(f'<div>{_WROW}</div>' for _ in range(13))+'</div>')
+WMARK=WMTILE+seal()
+WMC=WMTILE+seal('cov')
+
+CSS=(open(B+'v3.css').read()+open(B+'v5.css').read()+open(B+'v6.css').read()).replace('OR',OR).replace('INK',INK).replace('GRY',G).replace('CC',CC)
 CSS+='''
 .stx{display:flex;align-items:stretch;margin:16px 52px 0;background:#fff;border:1px solid #ececef;border-radius:22px;overflow:hidden;position:relative;z-index:2;box-shadow:0 12px 30px rgba(0,0,0,.05)}
 .stxa{width:96px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -50,9 +68,12 @@ def E(x): return html.escape(x,quote=False)
 def mkl(t):  # orange pills for [brackets]
     return re.sub(r'\[([^\]]+)\]',r'<mark>\1</mark>',E(t))
 
-def foot(n,total,dark=False): return f'<div class="pf{" dark" if dark else ""}"><span>{MARK} AI Video Editing Bootcamp · Free to share, please keep this footer</span><span>{n:02d} / {total}</span></div>'
+def foot(n,total,dark=False):
+    return (f'<div class="pf{" dark" if dark else ""}"><span class="pfl">{MARK}<b>AI Video Editing Bootcamp</b><i>Free to share &middot; please keep this footer</i></span>'
+            f'<a class="pfcta" href="{SKOOL}">Learn to make these {ic("arrow-right",11,"#fff")}</a>'
+            f'<span class="pfn2">{n:02d}<em>/{total}</em></span></div>')
 def page(n,total,body,crumb):
-    return f'<div class="pg"><div class="orb"></div><div class="grid"></div><div class="wm">{MARK}</div><div class="ph">{LOGO}<span class="crumb">{crumb}</span></div>{body}{foot(n,total)}</div>'
+    return f'<div class="pg"><div class="orb"></div><div class="grid"></div>{WMARK}<div class="ph">{LOGO}<span class="crumb">{crumb}</span></div>{body}{foot(n,total)}</div>'
 def H(a,b,note=''):
     n=f'<div class="hand hnote">{E(note)}</div>' if note else ''
     return f'<div class="h2row"><div class="h2">{E(a)} <span class="ser">{E(b)}</span></div>{n}</div>'
@@ -89,7 +110,7 @@ def build(l,nxt=None):
     # cover
     t1,t2=split_title(l['title'])
     top=l['top']; tw=l['sixty'][0].split(' ',1)[1] if l['sixty'] else ''
-    P.append(f'''<div class="pg cover"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>
+    P.append(f'''<div class="pg cover"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div>{WMC}
 <div class="ph">{LOGO}<span class="pill">{E(crumb)}</span></div>
 <img class="cov-av" src="{B}av/wave.png">
 <div class="ct"><div class="eyebrow">{E(l["course"][3:])}</div><h1 style="font-size:54px">{E(t1)}<br><span class="ser">{E(t2)}</span></h1>
@@ -154,7 +175,7 @@ def closing(start,total):
      +f'</div><div class="larr">{ic("arrow-right",22,OR)}</div><div class="lres"><div class="lr1">{ic("phone",18,"#fff")}Booked call</div><div class="lrl"></div><div class="lr2">{ic("handshake",18,"#fff")}Paying client</div><span class="hand" style="color:#FFB27F;font-size:20px">one proper system</span></div></div>')
     JOIN=f'<a class="join" href="{SKOOL}">{qr(SKOOL)}<div><div class="k" style="color:#FFB27F">Liked this guide?</div><div class="jt2">Get every lesson, template and guide</div><div class="js2">Scan or tap to see the AI Video Editing Bootcamp on Skool</div></div><span class="btn">Take a look {ic("arrow-right",14,"#fff")}</span></a>'
     def part(n,t): return f'<div class="partk"><span>{n}</span>{t}</div>'
-    p1=f'''<div class="pg comm"><div class="orb o1"></div><div class="grid"></div>
+    p1=f'''<div class="pg comm"><div class="orb o1"></div><div class="grid"></div>{WMC}
 <div class="ph">{LOGO}<span class="crumb">{cr}</span></div>
 <div class="cm-top"><div class="cm-txt"><div class="eyebrow" style="color:{OR}">AI Video Editing Bootcamp</div>
 <h1>We teach people to <span class="ser">edit with AI</span> and sell it.</h1>
@@ -169,12 +190,36 @@ def closing(start,total):
      +f'<div class="h3">What you get <span class="ser" style="color:{OR}">inside</span></div><div class="gtw">{get}</div>'+JOIN,cr)
     return [p1,p2,p3]
 
-async def render(jobs):
+FITJS = """() => {
+  // Shrink any cover headline until it clears the block beneath it.
+  const pairs = [['.pg.cover','.stage'],['.pg.npcov','.npstrip'],['.pg.bdcov','.bdmeta'],['.pg.comm','.pfw']];
+  let fixed = [];
+  for (const [psel, bsel] of pairs) {
+    document.querySelectorAll(psel).forEach(pg => {
+      const h = pg.querySelector('h1'), below = pg.querySelector(bsel);
+      if (!h || !below) return;
+      const box = h.closest('.ct,.nph,.bdv,.cm-txt') || h;   // headline + its standfirst
+      const lim = below.getBoundingClientRect().top - 10;
+      let fs = parseFloat(getComputedStyle(h).fontSize), start = fs, guard = 0;
+      while (box.getBoundingClientRect().bottom > lim && fs > 34 && guard++ < 60) {
+        fs -= 2;
+        h.style.setProperty('font-size', fs + 'px', 'important');
+        h.style.setProperty('line-height', '1.0', 'important');
+      }
+      if (fs !== start) fixed.push(Math.round(start) + '->' + Math.round(fs));
+    });
+  }
+  return fixed;
+}"""
+
+async def render(jobs,verbose=False):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page()
         for hp,pp in jobs:
             await pg.goto('file://'+hp); await pg.wait_for_timeout(400)
+            fx=await pg.evaluate(FITJS)
+            if fx and verbose: print('  headline fit:',hp.split('/')[-1],fx)
             await pg.pdf(path=pp,format='A4',print_background=True)
         await b.close()
 

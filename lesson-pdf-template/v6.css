@@ -1,0 +1,63 @@
+/* ===== v6 — brand furniture: 3D header, CTA footer, watermark layer ===== */
+
+/* --- watermark: diagonal tiled wordmark --- */
+.wmt{position:absolute;left:-30%;right:-30%;top:-22%;bottom:-22%;transform:rotate(-24deg);z-index:0;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-between;
+  -webkit-mask-image:radial-gradient(120% 86% at 50% 48%,#000 18%,rgba(0,0,0,.45) 55%,transparent 82%)}
+.wmt div{font-family:'Inter Display';font-weight:800;font-size:16px;letter-spacing:.42em;white-space:nowrap;
+  color:rgba(29,29,31,.021);line-height:1}
+.wmt div:nth-child(even){margin-left:-170px;color:rgba(255,106,19,.026)}
+.dk .wmt div,.pg.dark .wmt div{color:rgba(255,255,255,.035)}
+.dk .wmt div:nth-child(even),.pg.dark .wmt div:nth-child(even){color:rgba(255,178,127,.05)}
+
+/* --- watermark: circular brand seal --- */
+.wmseal{position:absolute;right:-46px;bottom:96px;z-index:0;opacity:.055;pointer-events:none;
+  filter:drop-shadow(0 1.5px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(0,0,0,.06))}
+.wmseal.cov{right:auto;left:-54px;bottom:-30px;opacity:.06}
+
+/* --- 3D brand mark --- */
+.mark{background:linear-gradient(150deg,#3a3a3f 0%,#1d1d1f 45%,#09090b 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.5),0 2px 5px rgba(0,0,0,.26)}
+.mark i{background:linear-gradient(160deg,#FFB27F,#FF6A13 60%,#d8530b);
+  box-shadow:0 0 0 2px #FBFAF8,0 1px 3px rgba(255,106,19,.6)}
+.pf.dark .mark i,.dk .mark i{box-shadow:0 0 0 2px #0e0e10,0 1px 4px rgba(255,106,19,.7)}
+
+/* --- header --- */
+.ph{top:36px}
+.logo{gap:9px}
+.lgt{display:flex;flex-direction:column;line-height:1.08;letter-spacing:-.01em}
+.lgt b{font-weight:800;color:#FF6A13;font-size:11.5px;letter-spacing:.01em}
+.crumb{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.72));
+  border:1px solid #e9e9ee;border-radius:30px;padding:5px 12px;font-size:10px;font-weight:650;color:#4b4b50;
+  box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.05)}
+.crumb:before{content:"";width:5px;height:5px;border-radius:50%;background:#FF6A13;box-shadow:0 0 0 3px rgba(255,106,19,.16)}
+.dk .crumb,.pg.dark .crumb{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#d6d6da;box-shadow:none}
+
+/* --- footer: branded, with CTA --- */
+.pf{bottom:24px;border-top:0;padding-top:11px;gap:14px}
+.pf:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,rgba(255,106,19,.45),rgba(29,29,31,.12) 32%,rgba(29,29,31,.06) 70%,transparent)}
+.pfl{display:flex;align-items:center;gap:7px;min-width:0}
+.pfl b{font-size:9.5px;font-weight:800;color:#3a3a3c;letter-spacing:-.005em}
+.pfl i{font-style:normal;font-size:9px;color:#b0b0b5}
+.pfl i:before{content:"·";margin-right:5px}
+.pfcta{margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(145deg,#FF8A3D,#FF5A00);color:#fff;font-size:9px;font-weight:800;letter-spacing:.03em;
+  padding:5px 11px;border-radius:30px;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 8px rgba(255,106,19,.3)}
+.pfcta svg{margin-top:0}
+.pfn2{display:inline-flex;align-items:baseline;gap:1px;font-family:'Inter Display';font-weight:800;font-size:11px;color:#3a3a3c;
+  background:linear-gradient(180deg,#fff,#f4f4f6);border:1px solid #e9e9ee;border-radius:20px;padding:4px 10px;
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(0,0,0,.05)}
+.pfn2 em{font-style:normal;font-weight:700;font-size:9px;color:#b0b0b5}
+.pf.dark:before{background:linear-gradient(90deg,rgba(255,106,19,.6),rgba(255,255,255,.16) 32%,rgba(255,255,255,.07) 70%,transparent)}
+.pf.dark .pfl b{color:#e4e4e8}.pf.dark .pfl i{color:#76767c}
+.pf.dark .pfn2{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#e4e4e8}
+.pf.dark .pfn2 em{color:#8a8a90}
+/* dark covers: keep the mark readable */
+.bdcov .mark,.pg.dark .mark{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 6px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.09)}
+.bdcov .mark i,.pg.dark .mark i{box-shadow:0 0 0 2px #141416,0 1px 4px rgba(255,106,19,.75)}
+.bdcov .logo{color:#fff}
+.bdcov .crumb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#e4e4e8;box-shadow:none}
+/* closing CTA QR: a touch larger so it survives low-dpi rasterising */
+.join>svg{width:104px;height:104px;border-radius:9px;flex:none;background:#fff;padding:5px}

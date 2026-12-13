@@ -34,7 +34,7 @@ def seal(cls=''):
 <path d="M95 94 L110 102 L95 110 Z" fill="#FBFAF8"/>
 <circle cx="122" cy="80" r="6" fill="#FF6A13"/></svg>'''
 WMTILE=('<div class="wmt">'+''.join(f'<div>{_WROW}</div>' for _ in range(13))+'</div>')
-WMARK=WMTILE+seal()
+WMARK=WMTILE+seal('ctr')
 WMC=WMTILE+seal('cov')
 
 CSS=(open(B+'v3.css').read()+open(B+'v5.css').read()+open(B+'v6.css').read()).replace('OR',OR).replace('INK',INK).replace('GRY',G).replace('CC',CC)
@@ -140,7 +140,10 @@ def build(l,nxt=None):
             lis=''.join(f'<li>{mkl(x)}</li>' for x in s[2])
             body+=f'''<div class="stx"><div class="stxa" style="background:{g}"><div class="btg"></div><div class="btgl sm">{ic(icon,22,"#fff")}</div></div>
 <div class="stxb"><span class="stxs">Step {n} of {len(steps)}</span><h3>{E(s[0])}</h3><ul>{lis}</ul>{tmlink}</div></div>'''
-        notes='<div class="fillnote"><div class="fnh">'+ic('file-text',15,OR)+'<b>Notes</b><span>what you tried, what to fix next time</span></div><div class="fnbody"></div></div>'
+        from breakdown import worknote
+        notes=worknote('Your run of these steps','the steps only stick once you have done them on your own clip',
+                       ['Which step you got stuck on','What you changed in the prompt'],
+                       'fill this in right after you try it')
         P.append(page(pg,total,body+notes+'</div>',crumb)); pg+=1
     # prompts + sell
     pr=''.join(f'<div class="pc"><div class="pch"><div class="pri">{ic("message-square-text",18,"#fff")}</div><div class="pcn"><span>Prompt {k+1}</span><b>{E(a)}</b></div><span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(b)}</div></div>' for k,(a,b) in enumerate(prompts))

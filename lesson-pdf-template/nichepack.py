@@ -197,7 +197,9 @@ def build_pack(d):
     msgs=''.join(dm('r',t,k,mkl(b),i) for i,k,t,b in d['messages'])
     P.append(page(14,TOTAL,H('The messages','that get replies','swap the orange bits')
       +wrap(sub(d["msg_sub"])+hitag("the video goes first, always")+msgs
-      +'<div class="ncw" style="margin:8px 0 0">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>',True),cr))
+      +'<div class="ncw" style="margin:8px 0 0">'+''.join(f'<div class="nc">{ic("x",14,"#C2410C")}{E(x)}</div>' for x in d['msg_dont'])+'</div>',
+      note=('Your send list','write it down now - it is the only way you will remember to follow up',
+            ['Clinic sent to / date / follow up on'],'two follow-ups, then stop')),cr))
 
     # ---------------- 15 first 30 days ----------------
     tl=''.join(f'<div class="tl">{numtile(k+1,k,52)}<div class="tlb"><div><b>{E(t)}</b><p>{mkl(p)}</p></div><span class="wn">{E(w)}</span></div></div>'

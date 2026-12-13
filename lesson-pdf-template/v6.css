@@ -13,6 +13,13 @@
 /* --- watermark: circular brand seal --- */
 .wmseal{position:absolute;right:-46px;bottom:96px;z-index:0;opacity:.055;pointer-events:none;
   filter:drop-shadow(0 1.5px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(0,0,0,.06))}
+/* centre stamp: sits over the content so a cropped screenshot still carries the brand */
+.wmseal.ctr{right:auto;bottom:auto;left:50%;top:50%;width:300px;height:300px;
+  transform:translate(-50%,-50%) rotate(-11deg);z-index:9;opacity:.085}
+.bdcov .wmseal.ctr,.pg.dark .wmseal.ctr{opacity:.10;filter:none}
+.bdcov .wmseal.ctr circle,.pg.dark .wmseal.ctr circle{stroke:#fff}
+.bdcov .wmseal.ctr text,.pg.dark .wmseal.ctr text{fill:#fff}
+.bdcov .wmseal.ctr rect,.pg.dark .wmseal.ctr rect{fill:#fff}
 .wmseal.cov{right:auto;left:-54px;bottom:-30px;opacity:.06}
 
 /* --- 3D brand mark --- */
@@ -61,3 +68,16 @@
 .bdcov .crumb{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#e4e4e8;box-shadow:none}
 /* closing CTA QR: a touch larger so it survives low-dpi rasterising */
 .join>svg{width:104px;height:104px;border-radius:9px;flex:none;background:#fff;padding:5px}
+/* work-notes block: a worksheet, not a blank box */
+.fnh{margin-bottom:4px!important}
+.fnh b{flex:none;white-space:nowrap}
+.fnh em.hand{margin-left:auto;font-size:17px;transform:rotate(-2deg);white-space:nowrap;text-align:right}
+.fnwhy{font-size:11.5px;color:#6e6e73;line-height:1.35;margin:0 0 11px 23px}
+.fnq{display:flex;flex-direction:column;gap:10px;margin-bottom:12px;flex-shrink:0}
+.fnq .q{display:flex;align-items:center;gap:9px}
+.fnq .q i{font-style:normal;width:19px;height:19px;border-radius:7px;flex:none;
+  background:linear-gradient(160deg,#FFD2B2,#FF8A3D);color:#fff;font-size:10px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 4px rgba(255,106,19,.3)}
+.fnq .q span{font-size:12px;font-weight:650;color:#3a3a3c;flex:none}
+.fnq .q u{flex:1;height:16px;border-bottom:1px dashed #d8d8de;text-decoration:none}
+.fnbody{flex:1 1 0;min-height:0;background-image:repeating-linear-gradient(#ffffff 0 29px,#e2e2e9 29px 30px)}

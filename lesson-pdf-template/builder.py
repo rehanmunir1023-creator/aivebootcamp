@@ -69,8 +69,9 @@ def mkl(t):  # orange pills for [brackets]
     return re.sub(r'\[([^\]]+)\]',r'<mark>\1</mark>',E(t))
 
 def foot(n,total,dark=False):
-    return (f'<div class="pf{" dark" if dark else ""}"><span class="pfl">{MARK}<b>AI Video Editing Bootcamp</b><i>Free to share &middot; please keep this footer</i></span>'
-            f'<a class="pfcta" href="{SKOOL}">Learn to make these {ic("arrow-right",11,"#fff")}</a>'
+    return (f'<div class="pf{" dark" if dark else ""}"><span class="pfl">{MARK}<b>AI Video Editing Bootcamp</b>'
+            f'<i>a Skool community &middot; free to share</i></span>'
+            f'<a class="pfcta" href="{SKOOL}">skool.com/ai-video-editing-bootcamp {ic("arrow-right",11,"#fff")}</a>'
             f'<span class="pfn2">{n:02d}<em>/{total}</em></span></div>')
 def page(n,total,body,crumb):
     return f'<div class="pg"><div class="orb"></div><div class="grid"></div>{WMARK}<div class="ph">{LOGO}<span class="crumb">{crumb}</span></div>{body}{foot(n,total)}</div>'

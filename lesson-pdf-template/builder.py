@@ -104,9 +104,10 @@ def build(l,nxt=None):
     crumb=f'{l["course"][3:]} · Lesson {l["no"]}'
     steps=l['steps']; prompts=l['prompts']; deeper=l['deeper']
     import math
-    npg=max(1,math.ceil(len(steps)/3)); per=math.ceil(len(steps)/npg)
+    spp=l.get('spp',3); npg=max(1,math.ceil(len(steps)/spp)); per=math.ceil(len(steps)/npg)
     stp=[steps[i:i+per] for i in range(0,len(steps),per)]
-    total=2+len(stp)+2+3
+    ppp=l.get('ppp',4); prg=[prompts[i:i+ppp] for i in range(0,len(prompts),ppp)] or [[]]
+    total=2+len(stp)+len(prg)+1+3
     P=[]
     # cover
     t1,t2=split_title(l['title'])
@@ -147,7 +148,11 @@ def build(l,nxt=None):
                        'fill this in right after you try it')
         P.append(page(pg,total,body+notes+'</div>',crumb)); pg+=1
     # prompts + sell
-    pr=''.join(f'<div class="pc"><div class="pch"><div class="pri">{ic("message-square-text",18,"#fff")}</div><div class="pcn"><span>Prompt {k+1}</span><b>{E(a)}</b></div><span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(b)}</div></div>' for k,(a,b) in enumerate(prompts))
+    off=0
+    for gi,grpp in enumerate(prg[:-1]):
+        prx=''.join(f'<div class="pc"><div class="pch"><div class="pri">{ic("message-square-text",18,"#fff")}</div><div class="pcn"><span>Prompt {off+k+1}</span><b>{E(a)}</b></div><span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(b)}</div></div>' for k,(a,b) in enumerate(grpp))
+        P.append(page(pg,total,H('Copy.','Paste. Done.','swap the orange parts')+prx,crumb)); pg+=1; off+=len(grpp)
+    pr=''.join(f'<div class="pc"><div class="pch"><div class="pri">{ic("message-square-text",18,"#fff")}</div><div class="pcn"><span>Prompt {off+k+1}</span><b>{E(a)}</b></div><span class="cp">{ic("copy",12,G)} Copy</span></div><div class="ptxt">{mkl(b)}</div></div>' for k,(a,b) in enumerate(prg[-1]))
     sell='<div class="sellhero" style="grid-template-columns:1fr"><div class="shl"><div class="k" style="color:#FFB27F">Sell it</div>'+''.join(f'<p style="color:#e8e8ed;font-size:13.5px;margin-top:8px">{mkl(x.split(" ",1)[1])}</p>' for x in l['sell'])+'</div></div>'
     P.append(page(pg,total,H('Copy.','Paste. Done.','swap the orange parts')+pr+sell,crumb)); pg+=1
     # deeper + mission
@@ -228,13 +233,16 @@ async def render(jobs,verbose=False):
         await b.close()
 
 if __name__=='__main__':
-    from lessons import LESSONS
+    import sys; mod=__import__(sys.argv[1] if len(sys.argv)>1 else 'lessons'); LESSONS=mod.LESSONS
+    only=sys.argv[2].split(',') if len(sys.argv)>2 else None
     os.makedirs(B+'out',exist_ok=True); os.makedirs(B+'html',exist_ok=True)
     jobs=[]
     for i,l in enumerate(LESSONS):
         nxt=None
         for j in range(i+1,len(LESSONS)):
             if LESSONS[j]['course']==l['course']: nxt=LESSONS[j]['title']; break
+        nxt=l.get('next',nxt)
+        if only and l['slug'] not in only: continue
         doc=build(l,nxt)
         hp=B+f'html/{l["slug"]}.html'; open(hp,'w').write(doc)
         name=re.sub(r'[^\w \.-]','',f'AIVEB {l["slug"]} {l["pdf_title"]}')

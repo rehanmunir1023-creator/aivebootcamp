@@ -692,3 +692,47 @@ add(course="06 Creator Formula Library", no=0, slug="06-0-read-a-formula", build
        "💬 \"This format is working right now. I built the same structure for your business, with your offer and your voice.\""],
  task=["Pick one creator with 5+ videos in the same format.", "Fill the 10-field card with the prompts.", "Post your card's audience promise, hook type and 'sell it to'."],
  pdf_title="Read a Creator Formula")
+
+add(course="01 Meet Your AI Editing Team", no=7, slug="01-7-skills-library", build="New",
+ title="Skills Library: Free Skill Packs for Your AI Team", top=YT["nate_opus"], spp=3, ppp=3, next="Proof Post: Your First Video",
+ sixty=["🧰 You don't have to write every skill yourself. Three free, public skill packs give your AI team a head start.",
+        "🎬 HeyGen's HyperFrames skills, Nate Herk's Herk Edit Kit and Anthropic's own skills.",
+        "🔁 Install, test on one clip, keep what helps, then make them yours."],
+ steps=[
+  ("Install the HyperFrames skills", None, [
+    "In your project folder: `npx skills add heygen-com/hyperframes`, pick Core Skills (or use the plugin, lesson 2).",
+    "Test: 'Use /reverse-any-video on [reference.mp4]. Break it down, don't build yet.'",
+    "style-sampling copies a look from a reference; media-use handles your footage and assets.",
+    "⚠️ Mistake: installing in one folder and opening Claude Code in another."]),
+  ("Add the Herk Edit Kit", "4:20–6:58", [
+    "github.com/nateherkai/herk-edit-kit → Use this template, or give the URL to Claude Code to set up.",
+    "Read the README and .env.example first: services, API keys and free transcription options.",
+    "Try the motion-showreel skill on 10–15 s of your own footage.",
+    "⚠️ Mistake: skipping .env.example. Without transcription, graphics can't sync to speech."]),
+  ("Study Anthropic's skills", None, [
+    "github.com/anthropics/skills: every skill is a folder with SKILL.md; the template folder is a minimal start.",
+    "Copy the template when you write your own style or client skill (lesson 5).",
+    "The Word, PDF and PowerPoint skills are handy for client reports and proposals.",
+    "⚠️ Mistake: uploading a whole repo as one skill. One folder at a time."]),
+  ("Test, keep what helps", None, [
+    "Run each skill on the same 20–40 s clip so you can compare.",
+    "Keep it if it saves a step or improves the result; remove it if Claude picks it at the wrong time.",
+    "One line per skill on your board: what it's for, when you'd use it.",
+    "⚠️ Mistake: installing everything at once. Overlaps confuse Claude."]),
+  ("Make them yours", None, [
+    "After each client job: 'Update [skill] with what I liked and didn't' (lesson 4).",
+    "Rename copies you change (e.g. dental-showreel) so pack updates don't overwrite them.",
+    "To use a skill in the Claude app too, zip its folder and upload it (lesson 6).",
+    "⚠️ Mistake: editing someone else's skill in place and losing your changes on update."]),
+ ],
+ prompts=[
+  ("Set up the kit", "Set up the Herk Edit Kit from https://github.com/nateherkai/herk-edit-kit in a new folder called herk-kit. Read its README and .env.example, tell me which keys I need and the free alternatives, install what's needed, and run one example so I know it works."),
+  ("Skill tour", "List every skill you can load in this project with a one-line description each. Then tell me which 3 I should use for a 30-second talking-head reel for a local dentist, and why."),
+  ("Compare two skills", "Edit [clip.mp4] twice: once with [skill A], once with [skill B]. Same length, same captions. Tell me the 3 biggest differences and which suits a [niche] client better."),
+ ],
+ deeper=[("🧰 HyperFrames skills folder", "https://github.com/heygen-com/hyperframes/tree/main/skills"), ("🧰 Herk Edit Kit by Nate Herk", L["kit"]), ("📚 Anthropic's skills repo", "https://github.com/anthropics/skills")],
+ sell=["🏷️ All 8 clip types, faster from day one.",
+       "🏪 Buyers: your first clients, before your own style skills exist.",
+       "💬 \"I use a tested editing system, so your first video is consistent from the start.\""],
+ task=["Install the HyperFrames skills and one more pack.", "Run two skills on the same clip.", "Post both results and which skill you're keeping."],
+ pdf_title="Skills Library")
